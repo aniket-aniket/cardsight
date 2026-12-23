@@ -2,6 +2,13 @@
 
 Cardsight is a native iPhone app written in SwiftUI. Take a photo of a Pokémon card, or pick one from your library. The app identifies the card and shows its current TCGplayer market value in USD.
 
+<p>
+  <img src="AppStore/screenshots-6.3in/01-result.png" width="200" alt="Scan result with market price">
+  <img src="AppStore/screenshots-6.3in/02-crop.png" width="200" alt="Crop and review screen">
+  <img src="AppStore/screenshots-6.3in/04-collection.png" width="200" alt="Collection screen">
+  <img src="AppStore/screenshots-6.3in/05-centering.png" width="200" alt="Centering estimate">
+</p>
+
 The app was renamed from CardLens. Its Xcode project, target and folder are still called `CardLens`, so the setup steps below use that name; the name on the Home Screen and inside the app is Cardsight.
 
 ## What it does
@@ -62,70 +69,18 @@ CardLensTests/  Unit tests: parser, scoring, price decoding, collection, price h
 ```
 There are no third-party packages, so you don't need to add anything with Swift Package Manager.
 
----
+## Run it
 
-# Beginner guide: run it in Xcode
+Requires Xcode and iOS 17 or later.
 
-Labels: **🧑 You (in Xcode)** = steps you do. **🤖 Claude (done in files)** = already done for you.
+1. Open `CardLens.xcodeproj` and select the **CardLens** scheme.
+2. Choose an iPhone simulator and press **⌘R**. Press **⌘U** to run the unit tests.
+3. The Simulator has no camera, so drag a card photo onto its window, then tap **Choose from Library** in the app.
 
-### 1. 🤖 Project files: already done
-- Created the Xcode project, all the Swift code, the app icon and the unit tests.
-- Added the camera and photo library permission messages. They live in the target's build settings, so there's no separate `Info.plist` file to edit.
-- Set the iPhone deployment target to iOS 17.0.
-
-### 2. 🧑 Make sure Xcode can build for iOS (one time)
-Xcode needs its iOS platform component installed.
-1. Open **Xcode**.
-2. In the menu bar at the very top of the screen, click **Xcode › Settings…** (or press **⌘,**).
-3. Click the **Components** tab. In older Xcode versions it's called **Platforms**.
-4. If **iOS** shows a **Get** button, click it and wait for the download to finish.
-
-### 3. 🧑 Open the project
-1. In **Finder**, go to **Desktop › Projects › apps w raxit › CardLens**.
-2. Double-click **`CardLens.xcodeproj`**. It has a blue blueprint icon.
-3. The left sidebar is the **Project navigator**. If it's hidden, press **⌘1**. You'll see the `CardLens` and `CardLensTests` folders.
-
-### 4. 🧑 Choose the app target and a simulator
-At the top centre of the Xcode window is the **toolbar**. It shows something like `CardLens › iPhone 16 Pro`.
-1. Click the left half (the **scheme**) and make sure **CardLens** is selected.
-2. Click the right half (the **run destination**) and choose a simulator under **iOS Simulators**, for example **iPhone 16 Pro**.
-
-### 5. 🧑 (Optional) Look at the permission settings
-1. In the Project navigator, click the blue **CardLens** project icon at the very top.
-2. In the middle pane, under **TARGETS**, click **CardLens**.
-3. Click the **Info** tab. You'll see two entries that Claude added:
-   - **Privacy - Camera Usage Description**
-   - **Privacy - Photo Library Usage Description**
-
-   iOS shows this text when it asks for access. You don't need to change anything.
-
-### 6. 🧑 Build and run
-1. Press the **▶︎ Run** button at the top left, or press **⌘R**.
-2. The first build takes a minute. Then the Simulator opens and launches Cardsight.
-3. If the build fails, open the **Issue navigator** (press **⌘5**) to read the error.
-
-### 7. 🧑 Try a scan in the Simulator
-The Simulator has no camera, so use the library:
-1. Save a photo of a Pokémon card to your Mac. Your own photo is best; a picture from the web also works.
-2. **Drag the image file onto the Simulator window.** It's saved to the simulator's Photos app.
-3. In Cardsight, tap **Choose from Library**, pick the photo, check the outline, and tap **Identify Card**.
-
-### 8. 🧑 Run the tests
-Press **⌘U**, or choose **Product › Test** from the menu. Results appear in the **Test navigator** (press **⌘6**).
-
-### 9. 🧑 Run on your real iPhone (to use the camera)
-1. Add your Apple ID: go to **Xcode › Settings… › Accounts**, click **+**, choose **Apple ID** and sign in. A free account is fine.
-2. Click the blue **CardLens** project icon, then **TARGETS › CardLens › Signing & Capabilities**.
-3. Make sure **Automatically manage signing** is ticked, then choose your name under **Team**.
-4. If Xcode says the bundle identifier is taken, change **Bundle Identifier** to something unique, such as `com.yourname.CardLens`.
-5. Connect your iPhone with a cable and unlock it. Tap **Trust** if asked.
-6. Choose your iPhone in the run destination menu (step 4) and press **⌘R**.
-7. The first time only:
-   - On the iPhone, turn on **Settings › Privacy & Security › Developer Mode**. The phone restarts.
-   - If iOS says the developer is untrusted, go to **Settings › General › VPN & Device Management**, tap your Apple ID, and tap **Trust**.
+To run on an iPhone, set your own team and bundle identifier under **Signing & Capabilities**.
 
 ## Troubleshooting
-- **"iOS 18.x is not installed"**: do step 2.
+- **"iOS 18.x is not installed"**: install the iOS platform in **Xcode › Settings… › Components**.
 - **"Camera unavailable"** in the Simulator: this is expected. Use **Choose from Library**.
 - **"Couldn't identify this card"**: retake the photo with the whole card in frame, even lighting and no glare. Make sure the name (top) and the number (bottom corner) are sharp.
 - **"Live price unavailable"**: TCGplayer has no current USD market price for that card. This is common for some promos and very new sets.
