@@ -62,7 +62,7 @@ Leave blank.
 
 ## Copyright
 ```
-2026 Raxit Singh
+2026 Aniket
 ```
 
 ## Category
